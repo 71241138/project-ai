@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaniCuaca — Groq Edition</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.30.0/dist/tabler-icons.min.css" />
+</head>
+<body>
+
+<div id="app">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-icon">
+      <i class="ti ti-plant-2"></i>
+    </div>
+    <div>
+      <div class="header-title">TaniCuaca <span class="header-by">by BMKG × Groq</span></div>
+      <div class="header-sub">Asisten cuaca &amp; rekomendasi tanaman untuk petani</div>
+    </div>
+    <button class="nowcast-btn" onclick="toggleNowcast()" title="Peringatan Dini BMKG">
+      <i class="ti ti-bell-ringing"></i>
+      <span>Peringatan</span>
+    </button>
+    <div class="status-wrap">
+      <span class="status-dot" id="status-dot"></span>
+      <span class="status-txt" id="status-txt">Siap</span>
+    </div>
+  </div>
+
+  <!-- Location Bar -->
+  <div class="location-bar">
+    <i class="ti ti-map-pin loc-icon"></i>
+
+    <!-- Search box -->
+    <div class="search-wrap">
+      <input
+        type="text"
+        id="search-input"
+        class="search-input"
+        placeholder="🔍 Cari kota / kecamatan..."
+        oninput="onSearch(this.value)"
+        autocomplete="off"
+      />
+      <div id="search-results" class="search-results" style="display:none"></div>
+    </div>
+
+    <span class="loc-sep">atau</span>
+
+    <!-- Dropdown provinsi -->
+    <select id="province-sel" onchange="onProvinceChange(this.value)">
+      <option value="">-- Provinsi --</option>
+    </select>
+    <select id="area-sel" style="display:none" onchange="onAreaChange(this.value)">
+      <option value="">-- Kecamatan --</option>
+    </select>
+
+    <button class="loc-btn" onclick="loadWeather()" id="load-btn" style="display:none">
+      <i class="ti ti-cloud-download"></i> Ambil Cuaca
+    </button>
+  </div>
+
+  <!-- Weather Strip -->
+  <div class="weather-strip" id="weather-strip"></div>
+
+
+  <!-- Nowcast Panel (Peringatan Dini BMKG) -->
+  <div class="nowcast-wrap" id="nowcast-wrap">
+    <div class="nowcast-header">
+      <i class="ti ti-bell-ringing"></i>
+      <span>Peringatan Dini Cuaca BMKG</span>
+      <button class="nc-refresh" id="nowcast-refresh-btn" onclick="loadNowcast()" title="Refresh">
+        <i class="ti ti-refresh"></i>
+      </button>
+      <button class="nc-close" onclick="document.getElementById('nowcast-wrap').style.display='none'">
+        <i class="ti ti-x"></i>
+      </button>
+    </div>
+    <div id="nowcast-panel" style="display:none">
+      <div id="nowcast-list"></div>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="messages" id="messages">
+    <div class="msg">
+      <div class="avatar bot"><i class="ti ti-plant-2"></i></div>
+      <div class="bubble bot">
+        Selamat datang di <strong>TaniCuaca</strong>! Saya asisten cuaca berbasis data BMKG yang akan membantu Anda memilih tanaman yang tepat sesuai kondisi cuaca di wilayah Anda.<br><br>
+        <strong>Cara pakai:</strong><br>
+        • Ketik nama kota di kotak <em>🔍 Cari kota</em>, atau<br>
+        • Pilih Provinsi → Kecamatan dari dropdown<br>
+        • Lalu klik <em>Ambil Cuaca</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Buttons -->
+  <div class="quick-btns">
+    <button class="qb" onclick="quickAsk('Tanaman apa yang cocok untuk cuaca panas dan lembap?')">🌾 Tanaman cuaca panas</button>
+    <button class="qb" onclick="quickAsk('Apa dampak hujan lebat terhadap tanaman padi?')">🌧️ Dampak hujan lebat</button>
+    <button class="qb" onclick="quickAsk('Bagaimana cara merawat tanaman saat musim kemarau?')">☀️ Tips kemarau</button>
+    <button class="qb" onclick="quickAsk('Tanaman apa yang tahan angin kencang?')">💨 Tahan angin</button>
+  </div>
+
+  <!-- Input Row -->
+  <div class="input-row">
+    <textarea class="chat-input" id="user-input"
+      placeholder="Tanya tentang cuaca, tanaman, atau musim tanam..."
+      onkeydown="handleKey(event)"></textarea>
+    <button class="send-btn" id="send-btn" onclick="sendMessage()">
+      <i class="ti ti-send"></i>
+    </button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="nowcast.js"></script>
+</body>
+</html>
